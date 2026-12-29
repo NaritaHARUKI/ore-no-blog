@@ -18,7 +18,7 @@ export default async function HomePage() {
         </div>
         <h1 className="profile-name">成田陽紀</h1>
         <p className="profile-handle">narita_haruki</p>
-        <p className="profile-tagline">フロント寄りエンジニア、格闘家</p>
+        <p className="profile-tagline">エンジニア</p>
         <div className="profile-bio">
           <p>
             大学時代に名古屋のストリートでプログラミングを始めた。
