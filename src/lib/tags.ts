@@ -6,6 +6,11 @@ const TAG_DEFINITIONS: Record<string, string> = {
   "Web開発": "web-dev",
   "デザイン": "design",
   "CSS": "css",
+  "開発ツール": "dev-tools",
+  "AI": "ai",
+  "アルゴリズム": "algorithm",
+  "動的計画法": "dynamic-programming",
+  "サッカー": "soccer",
 };
 
 const SLUG_TO_NAME = Object.fromEntries(
