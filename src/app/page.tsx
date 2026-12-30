@@ -52,7 +52,7 @@ export default async function HomePage() {
             </svg>
           </a>
           <a
-            href="https://x.com/mendokusai_js"
+            href="https://x.com/ore_stronge"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="X (Twitter)"
