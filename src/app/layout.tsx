@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Yomogi } from "next/font/google";
 import "./globals.css";
 import LayoutShell from "@/components/LayoutShell";
 
@@ -11,6 +11,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const yomogi = Yomogi({
+  variable: "--font-yomogi",
+  weight: "400",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -28,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${yomogi.variable}`}>
         <LayoutShell>{children}</LayoutShell>
       </body>
     </html>

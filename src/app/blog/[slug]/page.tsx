@@ -5,6 +5,7 @@ import { getTagSlug } from "@/lib/tags";
 import TagBadge from "@/components/TagBadge";
 import TableOfContents from "@/components/TableOfContents";
 import AuthorCard from "@/components/AuthorCard";
+import MemoContent from "@/components/MemoContent";
 import type { Metadata } from "next";
 
 export const dynamicParams = false;
@@ -59,10 +60,7 @@ export default async function BlogPostPage({
             </div>
           </header>
           <TableOfContents items={post.toc} />
-          <div
-            className="prose-neu"
-            dangerouslySetInnerHTML={{ __html: post.htmlContent }}
-          />
+          <MemoContent html={post.htmlContent} />
         </article>
       </ViewTransition>
       <aside className="sidebar">

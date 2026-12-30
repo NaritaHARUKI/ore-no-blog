@@ -11,7 +11,7 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import { visit } from "unist-util-visit";
 import { toString } from "hast-util-to-string";
-import type { Root, Element } from "hast";
+import type { Root, Element, Text } from "hast";
 import { getTagSlug } from "./tags";
 import type { PostFrontmatter, Post, PostMeta, TagInfo, TocItem } from "./types";
 
@@ -23,6 +23,71 @@ export function getPostSlugs(): string[] {
     .readdirSync(postsDirectory)
     .filter((file) => file.endsWith(".md"))
     .map((file) => file.replace(/\.md$/, ""));
+}
+
+function rehypeHandwrittenMemos() {
+  return (tree: Root) => {
+    const processChildren = (parent: Root | Element) => {
+      let index = 0;
+      while (index < parent.children.length) {
+        const node = parent.children[index];
+        if (node.type === "element") {
+          if (!["a", "code", "pre"].includes(node.tagName)) processChildren(node);
+          index += 1;
+          continue;
+        }
+        if (node.type !== "text") {
+          index += 1;
+          continue;
+        }
+
+        const textNode = node as Text;
+        const pattern = /\[([^\]]+)\]\{([^}]+)\}/g;
+        const replacements: (Text | Element)[] = [];
+        let previousIndex = 0;
+        let match: RegExpExecArray | null;
+        while ((match = pattern.exec(textNode.value))) {
+          if (match.index > previousIndex) {
+            replacements.push({ type: "text", value: textNode.value.slice(previousIndex, match.index) });
+          }
+          replacements.push({
+            type: "element",
+            tagName: "button",
+            properties: {
+              type: "button",
+              className: ["handwritten-memo-trigger"],
+              "data-memo-trigger": "true",
+              "data-memo-term": match[1],
+              "data-memo-body": match[2],
+              "aria-label": `メモ：${match[1]}`,
+              "aria-expanded": "false",
+            },
+            children: [
+              { type: "text", value: match[1] },
+              {
+                type: "element",
+                tagName: "span",
+                properties: { className: ["handwritten-memo-pencil"], "aria-hidden": "true" },
+                children: [{ type: "text", value: "✎" }],
+              },
+            ],
+          });
+          previousIndex = pattern.lastIndex;
+        }
+        if (previousIndex === 0) {
+          index += 1;
+          continue;
+        }
+        if (previousIndex < textNode.value.length) {
+          replacements.push({ type: "text", value: textNode.value.slice(previousIndex) });
+        }
+        parent.children.splice(index, 1, ...replacements);
+        index += replacements.length;
+      }
+    };
+
+    processChildren(tree);
+  };
 }
 
 function rehypeExtractToc(headings: TocItem[]) {
@@ -50,6 +115,7 @@ export async function renderMarkdown(
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "wrap" })
+    .use(rehypeHandwrittenMemos)
     .use(rehypeExtractToc(toc))
     .use(rehypePrettyCode, {
       theme: "github-light",
