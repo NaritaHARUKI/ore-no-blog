@@ -46,7 +46,7 @@ test('TanStack Source draft includes the firsthand experience and screenshots', 
   )
   assert.ok(
     summary.includes(
-      '*今回の構成。設計は賢いモデル、実装はTanStack Sourceのinner loop、全体はMuseとのouter loopで回しました。*',
+      '*今回の構成。設計は賢いモデル、実装はTanStack Sourceの[inner loop]{実装の細かい往復（調査→実装→レビュー→修正）のこと。outer loopは、設計と全体の判断を回す外側の輪。自分は設計だけやって、内側は工場に任せたい。}、全体はMuseとのouter loopで回しました。*',
     ),
     'summary should caption the outer-loop and inner-loop diagram',
   )
